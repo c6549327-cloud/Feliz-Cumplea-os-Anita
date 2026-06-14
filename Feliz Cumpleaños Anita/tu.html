@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tu</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:black;
+    color:white;
+    font-family:Consolas, monospace;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+.lado{
+    height:100vh;
+    width:auto;
+}
+
+.contenedor{
+    width:500px;
+    text-align:center;
+    background:rgba(0,0,0,0.65);
+    padding:30px;
+    border-radius:20px;
+}
+
+h1{
+    margin-bottom:20px;
+    font-size:2rem;
+}
+
+.adivinanza{
+    margin-bottom:20px;
+    line-height:1.6;
+    font-size:1.1rem;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    text-align:center;
+    font-size:16px;
+    margin-bottom:15px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:white;
+    color:black;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.03);
+}
+
+#resultado{
+    margin-top:20px;
+    font-size:18px;
+    line-height:1.8;
+}
+
+</style>
+</head>
+<body>
+
+<img src="Amor.gif" class="lado">
+
+<div class="contenedor">
+
+    <h1>♡ ADIVINA ♡</h1>
+
+    <div class="adivinanza">
+        ¿Quién es la persona más linda, hermosa y preciosa que Dumochi ama y conoce?
+    </div>
+
+    <input
+        type="text"
+        id="respuesta"
+        placeholder="Escribe tu respuesta">
+
+    <button onclick="verificar()">
+        Verificar
+    </button>
+
+    <div id="resultado"></div>
+
+</div>
+
+<img src="Amor.gif" class="lado">
+
+<audio id="musica" autoplay loop>
+    <source src="3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const musica = document.getElementById("musica");
+
+musica.volume = 0.08;
+
+musica.play().catch(()=>{
+    document.addEventListener("click",()=>{
+        musica.play();
+    }, {once:true});
+});
+
+function verificar(){
+
+    let respuesta =
+    document.getElementById("respuesta")
+    .value
+    .toLowerCase()
+    .trim();
+
+    if(respuesta === "yo"){
+
+        document.getElementById("resultado").innerHTML =
+        "♡ Claro que eres tú ♡<br><br>31XXXXXX";
+
+    }else{
+
+        document.getElementById("resultado").innerHTML =
+        "♡ Mira el reflejo de la pantalla ♡";
+    }
+}
+
+</script>
+
+</body>
+</html>

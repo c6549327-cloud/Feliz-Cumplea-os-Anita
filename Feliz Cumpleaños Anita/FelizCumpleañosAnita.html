@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños Anita</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#FFBCF4;
+    color:white;
+    font-family:Consolas, monospace;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:0.4s;
+    overflow:hidden;
+}
+
+.menu{
+    text-align:center;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:15px;
+    animation:flotar 3s ease-in-out infinite;
+}
+
+@keyframes flotar{
+    0%{transform:translateX(-10px);}
+    50%{transform:translateX(10px);}
+    100%{transform:translateX(-10px);}
+}
+
+.subtitulo{
+    margin-bottom:35px;
+    font-size:18px;
+}
+
+input{
+    padding:12px;
+    width:250px;
+    border:none;
+    border-radius:10px;
+    text-align:center;
+    font-size:16px;
+    margin-bottom:20px;
+}
+
+button{
+    display:block;
+    margin:auto;
+    background:white;
+    color:#FFBCF4;
+    border:none;
+    padding:15px 40px;
+    font-size:18px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="menu">
+
+    <h1 id="titulo">♡ Feliz Cumpleaños Anita ♡</h1>
+
+    <p class="subtitulo">Una fecha especial para una persona especial</p>
+
+    <input type="text" id="codigo" placeholder="Introduce el código">
+
+    <button onclick="verificar()">Entrar</button>
+
+</div>
+
+<audio id="musica" loop>
+    <source src="1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// 🎵 MUSICA
+const musica = document.getElementById("musica");
+musica.volume = 0.4;
+
+musica.play().catch(()=>{
+    document.addEventListener("click",()=>{
+        musica.play();
+    },{once:true});
+});
+
+// 🖤 TITULO DE LA PESTAÑA
+setInterval(() => {
+    document.title = "Feliz Cumpleaños Anita";
+    setTimeout(() => {
+        document.title = "♡ Te amo ♡";
+    }, 1000);
+}, 2000);
+
+// 💌 TITULO
+function ponerTitulo(texto){
+    const titulo = document.getElementById("titulo");
+
+    titulo.innerText = "♡ " + texto + " ♡";
+
+    setTimeout(()=>{
+        titulo.innerText = "♡ Feliz Cumpleaños Anita ♡";
+    },1500);
+}
+
+// 🔐 VERIFICACION
+function verificar(){
+
+    const valorCodigo = document.getElementById("codigo").value;
+    const titulo = document.getElementById("titulo");
+    const inputCodigo = document.getElementById("codigo");
+
+    if(valorCodigo === "1206"){
+        window.location.href = "Anita.html";
+        return;
+    }
+
+    const eventos = [
+
+        function(){
+            document.body.style.transform = "translateX(10px)";
+            setTimeout(()=>{document.body.style.transform="translateX(-10px)";},100);
+            setTimeout(()=>{document.body.style.transform="translateX(0)";},200);
+        },
+
+        function(){
+            titulo.innerText = "♡ Vamos, tú sabes cuál es. ♡";
+            setTimeout(()=>{titulo.innerText="♡ Feliz Cumpleaños Anita ♡";},1500);
+        },
+
+        function(){
+            document.body.style.background="#f8a9ea";
+            setTimeout(()=>{document.body.style.background="#FFBCF4";},800);
+        },
+
+        function(){
+            inputCodigo.value="";
+            inputCodigo.placeholder="Cuatro números";
+        },
+
+        function(){
+            ponerTitulo("Tonta");
+        },
+
+        function(){
+            ponerTitulo("Te amo");
+        }
+
+    ];
+
+    eventos[Math.floor(Math.random()*eventos.length)]();
+
+}
+
+// 🎮 SECRETO: "8" = gato moviéndose por la pantalla
+document.addEventListener("keydown", (e) => {
+    if (e.key === "8") {
+
+        const gif = document.createElement("img");
+        gif.src = "cat.gif";
+
+        gif.style.position = "fixed";
+        gif.style.width = "200px";
+        gif.style.zIndex = "9999";
+        gif.style.pointerEvents = "none";
+
+        document.body.appendChild(gif);
+
+        let x = Math.random() * window.innerWidth;
+        let y = Math.random() * window.innerHeight;
+        let vx = 4;
+        let vy = 3;
+
+        const mover = setInterval(() => {
+
+            x += vx;
+            y += vy;
+
+            if (x <= 0 || x >= window.innerWidth - 200) vx *= -1;
+            if (y <= 0 || y >= window.innerHeight - 200) vy *= -1;
+
+            gif.style.left = x + "px";
+            gif.style.top = y + "px";
+
+        }, 16);
+
+        setTimeout(() => {
+            clearInterval(mover);
+            gif.remove();
+        }, 8000);
+    }
+});
+
+</script>
+
+</body>
+</html>

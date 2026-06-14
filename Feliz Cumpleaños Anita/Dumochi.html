@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz cumpleaños Anita</title>
+
+<style>
+html, body{
+    margin:0;
+    padding:0;
+    width:100%;
+    height:100%;
+    background:#FFBCF4;
+    font-family:Consolas, monospace;
+    color:white;
+    overflow:hidden;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+}
+
+/* título fijo */
+.titulo{
+    margin-top:20px;
+    font-size:28px;
+    font-weight:bold;
+    text-align:center;
+}
+
+/* texto */
+.texto{
+    margin-top:30px;
+    width:90%;
+    max-width:900px;
+    font-size:18px;
+    line-height:1.4;
+    white-space:pre-wrap;
+    text-align:center;
+}
+</style>
+
+</head>
+<body>
+
+<!-- 🎵 Música de fondo bajita -->
+<audio id="audio" loop>
+    <source src="2.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.addEventListener("click", () => {
+    const audio = document.getElementById("audio");
+    audio.volume = 0.02;
+    audio.play();
+});
+</script>
+
+<div class="titulo">
+Feliz cumpleaños Anita
+</div>
+
+<div class="texto">
+Anita esto lo hice con mucho cariño solo para ti, eres una persona especial para mi que me a hecho muy feliz estos dias, y la verdad es que te amo, eres todo lo que quiero y yo se que te lo digo mucho pero es que en verdad te amo y un dia como tu cumpleaños como no te lo diria, eres muy inteligente, linda , empatica y graciosa que mas se puede pedir, tu eres todo lo que quiero, tu eres todo lo que nesecito, si aveces soy muy celoso es porque no quiero que nadie te vea como yo te veo y tampoco dejare que te hagan daño, soy el unico tonto que puede hacerte daño porque te amo,obvio no quiero hacerte daño pero si lo hago te pediria perdon y te rogaria porque te amo y no quiero que te vayas eres una de las mejores cosas que me a pasado, estoy enamorado de ti, talvez de una forma un poco enfermiza, pero eso es lo que ganas de mi parte siendo tan linda conmigo todos estos dias, de verdad te mereces lo mejor, talvez yo no sea lo mejor pero intentare serlo solo para ti, solo para que tu seas feliz conmigo, siempre te digo la verdad y nunca dejare de hacerlo, porque de verdad te amo, te hablo desde muy al fondo de mi corazon, yo se que solo somos amigos pero me gustaria ser mas que eso, no se que pienses, pero sea lo que sea voy a estar contigo y yo se que es muy dificil estando a distancia pero simplemente hablar contigo es como si te tuviera a la par, saber que estas ahi, o que me llegue un mensaje tuyo me hace muy feliz, no es broma cuando te digo que quiero tener mascotas o hijos o vivir contigo, es algo que me gustaria, como poder hacerte arroz o empanadas de frijol sisisisi te va a gustar, o solamente tenerte a la par seria un sueño para mi pero simplemente que me hables, me escribas, ver algo contigo o jugar es demasiado, solo puedo terminar este mensaje diciendote Te amo.
+</div>
+
+<script>
+// 🎮 SECRETO: presionar "8" = gif moviéndose por la pantalla
+document.addEventListener("keydown", (e) => {
+    if (e.key === "8") {
+
+        const gif = document.createElement("img");
+        gif.src = "ilove.gif";
+
+        gif.style.position = "fixed";
+        gif.style.width = "220px";
+        gif.style.zIndex = "9999";
+        gif.style.pointerEvents = "none";
+
+        document.body.appendChild(gif);
+
+        let x = Math.random() * window.innerWidth;
+        let y = Math.random() * window.innerHeight;
+        let vx = 4;
+        let vy = 3;
+
+        const mover = setInterval(() => {
+
+            x += vx;
+            y += vy;
+
+            if (x <= 0 || x >= window.innerWidth - 220) vx *= -1;
+            if (y <= 0 || y >= window.innerHeight - 220) vy *= -1;
+
+            gif.style.left = x + "px";
+            gif.style.top = y + "px";
+
+        }, 16);
+
+        setTimeout(() => {
+            clearInterval(mover);
+            gif.remove();
+        }, 8000);
+    }
+});
+</script>
+
+</body>
+</html>

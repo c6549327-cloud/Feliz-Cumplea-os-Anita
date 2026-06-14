@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nosotros</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#FFBCF4;
+    color:white;
+    font-family:Consolas, monospace;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.contenedor{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    gap:15px;
+    transition: all 0.2s ease;
+}
+
+h1{
+    font-size:2rem;
+}
+
+#contador{
+    font-size:1rem;
+}
+
+#pregunta{
+    font-size:1.2rem;
+    max-width:700px;
+    transition: all 0.2s ease;
+}
+
+#opciones{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+button{
+    width:260px;
+    height:50px;
+    background:white;
+    color:#FFBCF4;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.2s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="contenedor" id="box">
+
+    <h1>♡ NOSOTROS ♡</h1>
+
+    <p id="contador"></p>
+    <p id="pregunta"></p>
+
+    <div id="opciones"></div>
+
+</div>
+
+<script>
+
+let audio = new Audio();
+audio.loop = true;
+
+// 🎵 música por bloques
+function actualizarMusica(){
+
+let nueva = "";
+
+if(actual <= 2){
+    nueva = "1.mp3";
+}
+else if(actual <= 5){
+    nueva = "2.mp3";
+}
+else{
+    nueva = "6.mp3";
+}
+
+if(audio.src.indexOf(nueva) === -1){
+    audio.src = nueva;
+    audio.volume = 0.4;
+    audio.play();
+}
+
+}
+
+// 💀 glitch progresivo
+function glitch(){
+
+let intensidad = actual * 2;
+
+let box = document.getElementById("box");
+let pregunta = document.getElementById("pregunta");
+
+box.style.transform = `translate(${Math.random()*intensidad}px, ${Math.random()*intensidad}px)`;
+pregunta.style.letterSpacing = (Math.random()*3) + "px";
+
+setTimeout(()=>{
+box.style.transform = "translate(0,0)";
+},100);
+
+}
+
+const preguntas = [
+
+{
+pregunta:"¿Cuál es mi color favorito?",
+opciones:["Rosado","Celeste","Morado"],
+correcta:2
+},
+
+{
+pregunta:"¿Qué tengo de fondo de pantalla en el celular?",
+opciones:["Una niña muy linda","Un fondo de Undertale","Un fondo de Yandere Simulator"],
+correcta:0
+},
+
+{
+pregunta:"¿Cuál fue la canción más escuchada por Dumochi el año pasado?",
+opciones:["Feel It","Que vas a hacer hoy","Stay With Me"],
+correcta:1
+},
+
+{
+pregunta:"¿Qué te hiciste en las uñas entre el 6 y 9 de febrero?",
+opciones:["Rojas y rosadas con corazones","Moradas y negras con estrellas","Negras y blancas con puntitos"],
+correcta:0
+},
+
+{
+pregunta:"¿En qué día Joyce pensó que estábamos ligando?",
+opciones:["Un jueves 12 de febrero","Un viernes 13 de febrero","Un martes 10 de febrero"],
+correcta:2
+},
+
+{
+pregunta:"¿Cuándo me internaron en el hospital?",
+opciones:["13 de mayo","13 de abril","13 de marzo"],
+correcta:1
+},
+
+{
+pregunta:"¿Con quién se quedaría Dumochi toda la noche?",
+opciones:["Mi Valentina","Jesús","Vainilla"],
+correcta:0
+},
+
+{
+pregunta:"¿En qué número estoy pensando?",
+opciones:["8","12","4"],
+correcta:1
+}
+
+];
+
+let actual = 0;
+
+function mostrarPregunta(){
+
+actualizarMusica();
+glitch();
+
+document.getElementById("contador").innerText =
+"Pregunta " + (actual + 1) + " de 8";
+
+document.getElementById("pregunta").innerText =
+preguntas[actual].pregunta;
+
+const opcionesDiv = document.getElementById("opciones");
+opcionesDiv.innerHTML = "";
+
+preguntas[actual].opciones.forEach((texto,indice)=>{
+
+const boton = document.createElement("button");
+
+boton.innerText = texto;
+
+boton.onclick = ()=> verificar(indice);
+
+opcionesDiv.appendChild(boton);
+
+});
+
+}
+
+function verificar(indice){
+
+if(indice === preguntas[actual].correcta){
+
+actual++;
+
+if(actual >= preguntas.length){
+
+audio.pause();
+
+// 🎵 música final
+audio.src = "1.mp3";
+audio.loop = true;
+audio.volume = 0.5;
+audio.play();
+
+// 💖 pantalla final
+document.body.innerHTML = `
+<div id="finalScreen" style="
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:#FFBCF4;
+color:white;
+font-family:Consolas, monospace;
+text-align:center;
+">
+
+<h1>♡ Eres increíble ♡</h1>
+<br>
+<h2>XX02XXXX</h2>
+
+</div>
+`;
+
+// 🔥 temblor pantalla
+const screen = document.getElementById("finalScreen");
+
+setInterval(() => {
+    const x = (Math.random() - 0.5) * 6;
+    const y = (Math.random() - 0.5) * 6;
+
+    screen.style.transform = `translate(${x}px, ${y}px)`;
+}, 80);
+
+return;
+}
+
+mostrarPregunta();
+
+}else{
+
+audio.pause();
+
+document.body.innerHTML = `
+<div style="
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:black;
+"></div>
+
+<img id="scream" src="4.jpeg">
+
+<audio id="audioScream">
+<source src="5.mp3" type="audio/mpeg">
+</audio>
+`;
+
+const img = document.getElementById("scream");
+const sound = document.getElementById("audioScream");
+
+img.style.position = "fixed";
+img.style.top = "50%";
+img.style.left = "50%";
+img.style.transform = "translate(-50%, -50%) scale(0.2)";
+img.style.maxWidth = "100vw";
+img.style.maxHeight = "100vh";
+img.style.objectFit = "contain";
+img.style.transition = "transform 0.25s ease-out";
+
+sound.volume = 0.3;
+sound.play();
+
+setTimeout(() => {
+    img.style.transform = "translate(-50%, -50%) scale(1.2)";
+    sound.volume = 1.0;
+}, 200);
+
+setTimeout(() => {
+    window.location.href = "Anita.html";
+}, 2000);
+
+}
+
+}
+
+mostrarPregunta();
+
+</script>
+
+</body>
+</html>

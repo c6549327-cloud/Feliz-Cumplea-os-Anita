@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amigos</title>
+
+<style>
+html, body{
+    margin:0;
+    padding:0;
+    height:100%;
+    background:black;
+    font-family:Consolas, monospace;
+    color:#ff2e2e;
+    overflow:hidden;
+}
+
+/* ruido estilo Dumochi */
+body::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(255,0,0,0.04),
+        rgba(255,0,0,0.04) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+    pointer-events:none;
+}
+
+/* títulos glitch */
+.titulo, .subtitulo{
+    position:absolute;
+    width:100%;
+    text-align:center;
+    animation: glitch 2s infinite;
+}
+
+.titulo{
+    top:10px;
+    font-size:22px;
+    font-weight:bold;
+    letter-spacing:3px;
+}
+
+.subtitulo{
+    top:45px;
+    font-size:14px;
+    opacity:0.8;
+}
+
+/* glitch efecto */
+@keyframes glitch{
+    0% {transform:translate(0);}
+    20% {transform:translate(1px,-1px);}
+    40% {transform:translate(-1px,1px);}
+    60% {transform:translate(1px,1px);}
+    80% {transform:translate(-1px,-1px);}
+    100% {transform:translate(0);}
+}
+
+/* rejilla */
+.container{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap:20px;
+    padding:90px 40px 40px 40px;
+    height:100vh;
+    box-sizing:border-box;
+    align-items:center;
+    justify-items:center;
+}
+
+/* items estilo Dumochi */
+.item{
+    border:1px solid #ff2e2e;
+    padding:12px 18px;
+    font-size:20px;
+    font-weight:bold;
+    text-align:center;
+    width:120px;
+    transition:0.2s;
+    animation: flicker 3s infinite;
+}
+
+/* hover más oscuro */
+.item:hover{
+    background:#ff2e2e;
+    color:black;
+    transform:scale(1.05);
+}
+
+/* parpadeo */
+@keyframes flicker{
+    0%, 100% {opacity:1;}
+    50% {opacity:0.6;}
+}
+
+/* música */
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Música en loop -->
+<audio id="audio" loop>
+    <source src="6.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.body.addEventListener("click", () => {
+    const audio = document.getElementById("audio");
+    audio.loop = true;
+    audio.play();
+});
+</script>
+
+<div class="titulo">
+Encuentra la combinación correcta
+</div>
+
+<div class="subtitulo">
+Analiza todas las variaciones y porque una encaja con la otra parte del código
+</div>
+
+<div class="container">
+
+    <div class="item">0068</div>
+    <div class="item">0086</div>
+    <div class="item">0608</div>
+    <div class="item">0680</div>
+
+    <div class="item">0806</div>
+    <div class="item">0860</div>
+    <div class="item">6008</div>
+    <div class="item">6080</div>
+
+    <div class="item">6800</div>
+    <div class="item">8006</div>
+    <div class="item">8060</div>
+    <div class="item">8600</div>
+
+</div>
+
+</body>
+</html>

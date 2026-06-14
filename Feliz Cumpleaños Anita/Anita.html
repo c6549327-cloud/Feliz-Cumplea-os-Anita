@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anita</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#FFBCF4;
+    color:white;
+    font-family:Consolas, monospace;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.contenedor{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    gap:12px;
+}
+
+h1{
+    font-size:2rem;
+    animation:flotar 3s ease-in-out infinite;
+}
+
+@keyframes flotar{
+    0%{transform:translateX(-10px);}
+    50%{transform:translateX(10px);}
+    100%{transform:translateX(-10px);}
+}
+
+input{
+    padding:12px;
+    width:260px;
+    border:none;
+    border-radius:10px;
+    text-align:center;
+    font-size:16px;
+}
+
+button{
+    width:180px;
+    height:45px;
+    background:white;
+    color:#FFBCF4;
+    border:none;
+    font-size:16px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.3s;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.botones{
+    display:flex;
+    flex-direction:row;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+}
+
+#boton4{
+    display:none;
+}
+
+#mensajeFinal{
+    display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <h1 id="titulo">♡ Para entrar en mi corazon encuentra el codigo ♡</h1>
+
+    <input type="text" id="codigo" placeholder="Código de 8 dígitos">
+
+    <button id="btnVerificar" onclick="verificar()">Verificar</button>
+
+    <div class="botones">
+
+        <button class="opcion" onclick="juego2()">Tu</button>
+        <button class="opcion" onclick="nosotros()">Nosotros</button>
+        <button class="opcion" onclick="juego3()">Amigos</button>
+
+    </div>
+
+    <button id="boton4" onclick="final()">Dumochi</button>
+
+    <p id="mensajeFinal">
+        Este numero es muy especial porque es tu cumpleaños y el mio juntos
+    </p>
+
+</div>
+
+<audio id="musica" loop autoplay>
+    <source src="1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const musica = document.getElementById("musica");
+musica.volume = 0.4;
+
+musica.play().catch(()=>{
+    document.addEventListener("click",()=>{
+        musica.play();
+    },{once:true});
+});
+
+function juego2(){ window.location.href = "tu.html"; }
+function nosotros(){ window.location.href = "nosotros.html"; }
+function juego3(){ window.location.href = "amigos.html"; }
+
+function verificar(){
+
+    const codigo = document.getElementById("codigo").value;
+
+    if(codigo === "31020086"){
+
+        document.getElementById("titulo").innerText =
+        "¿Segura que quieres entrar ahí?";
+
+        document.getElementById("codigo").style.display = "none";
+
+        document.querySelectorAll(".opcion").forEach(b => {
+            b.style.display = "none";
+        });
+
+        document.getElementById("btnVerificar").style.display = "none";
+
+        document.getElementById("boton4").style.display = "block";
+
+        document.getElementById("mensajeFinal").style.display = "block";
+
+        musica.pause();
+        musica.src = "2.mp3";
+        musica.load();
+        musica.play();
+
+        // 🔥 CAMBIO DE TITULO DEL NAVEGADOR
+        document.title = "Dumochi";
+    }
+}
+
+function final(){
+    window.location.href = "Dumochi.html";
+}
+
+</script>
+
+</body>
+</html>
